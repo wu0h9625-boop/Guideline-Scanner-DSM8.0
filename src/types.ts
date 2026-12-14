@@ -70,7 +70,7 @@ export type RuleCheck =
   | { type: 'strokeVariableName'; variableName: string }
   | { type: 'requiredEffectStyleName'; styleName: string }
   | { type: 'requiredPropertyIfHasChild'; ifHasChildNamed: string; property: string; expectedValue: string | number }
-  | { type: 'requiredPropertyByDescendant'; ifHasDescendantNamed: string; property: string; thenExpectedValue: string | number; elseExpectedValue: string | number }
+  | { type: 'requiredPropertyByDescendant'; ifHasDescendantNamed: string; property: string; thenExpectedValue: string | number; elseExpectedValue: string | number; ignoreDescendantsUnderNamed?: string }
 
 export interface DesignSystemCache {
   version: number

@@ -557,7 +557,10 @@ export async function checkComponentRules(
       } else if (check.type === 'requiredPropertyByDescendant') {
         if (!('children' in node)) continue
 
+        // ignoreDescendantsUnderNamed: a matching node and everything under it is not searched
+        const ignoreUnder = check.ignoreDescendantsUnderNamed
         function hasDescendant(n: BaseNode, pattern: string): boolean {
+          if (ignoreUnder && 'name' in n && nameMatches((n as SceneNode).name, ignoreUnder)) return false
           if ('name' in n && nameMatches((n as SceneNode).name, pattern)) return true
           if ('children' in n) {
             for (const child of (n as ChildrenMixin).children) {

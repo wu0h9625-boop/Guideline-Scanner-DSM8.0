@@ -104,7 +104,7 @@
     {
       "id": "content-panel-height",
       "name": "Content Panel 高度規範",
-      "description": "Content Panel 一般高度設為 hug；若內部（直接或透過 panel 間接）含有 DataTable，則必須改為 fill。",
+      "description": "Content Panel 一般高度設為 hug；若內部（直接或透過 panel 間接）含有 DataTable，則必須改為 fill。DataTable 放在 Fieldset 內時不算（多個 Fieldset 各放一張表的版型），Content Panel 維持 hug，超出可視區時用 Scrollbar 捲動。",
       "targetComponentName": "content panel",
       "checks": [
         {
@@ -112,7 +112,8 @@
           "ifHasDescendantNamed": "data table",
           "property": "layoutSizingVertical",
           "thenExpectedValue": "FILL",
-          "elseExpectedValue": "HUG"
+          "elseExpectedValue": "HUG",
+          "ignoreDescendantsUnderNamed": "fieldset"
         }
       ]
     },
